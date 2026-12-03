@@ -57,6 +57,7 @@ SAME_AS = [
     "https://www.instagram.com/herwindrab/",
     "https://www.strava.com/athletes/herwindra",
     "https://t.me/herwindra",
+    "https://x.com/herwindrabe",
     "https://cncf.herwin.my.id/",
 ]
 REL_ME = [
@@ -67,6 +68,7 @@ REL_ME = [
     "https://www.youtube.com/c/MuhammadHerwindraBerlian",
     "https://www.strava.com/athletes/herwindra",
     "https://t.me/herwindra",
+    "https://x.com/herwindrabe",
 ]
 
 KNOWS_ABOUT = [
@@ -560,6 +562,8 @@ def head_block(path, cfg, data):
               '<meta property="profile:username" content="herwinz">']
     L += [
         '<meta name="twitter:card" content="summary_large_image">',
+        '<meta name="twitter:site" content="@herwindrabe">',
+        '<meta name="twitter:creator" content="@herwindrabe">',
         f'<meta name="twitter:title" content="{esc(cfg["og_title"])}">',
         f'<meta name="twitter:description" content="{esc(cfg["og_desc"])}">',
         f'<meta name="twitter:image" content="{OG_IMAGE}">',
@@ -604,7 +608,7 @@ Key facts:
 - Research: IEEE author; 11 papers and preprints on cloud sizing automation, cloud resource optimization, and cloud-native reliability. ORCID 0009-0002-8403-5456.
 - Location: Yogyakarta, Indonesia (UTC+7); works remotely with teams worldwide.
 - Languages: English, Indonesian, Javanese.
-- Contact: {EMAIL} · https://www.linkedin.com/in/herwindra · https://github.com/herwinz
+- Contact: {EMAIL} · https://www.linkedin.com/in/herwindra · https://github.com/herwinz · https://x.com/herwindrabe
 
 ## Pages
 
@@ -635,6 +639,7 @@ def llms_full(data):
          "## Contact", "",
          f"- Email: {EMAIL}", "- LinkedIn: https://www.linkedin.com/in/herwindra", "- GitHub: https://github.com/herwinz",
          "- WhatsApp: https://wa.me/6281939115544", "- Telegram: https://t.me/herwindra",
+         "- X (Twitter): https://x.com/herwindrabe",
          "- ORCID: https://orcid.org/0009-0002-8403-5456", f"- PDF CV: {SITE}/assets/Herwindra-DevOps-CV.pdf",
          "- Location: Yogyakarta, Special Region of Yogyakarta, Indonesia (UTC+7); works remotely with teams worldwide", "",
          "## Frequently asked questions", ""]
