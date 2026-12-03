@@ -39,5 +39,6 @@ Every page above has an Indonesian version under /id/:
 - [ORCID](https://orcid.org/0009-0002-8403-5456): research record
 - [Google Scholar](https://scholar.google.com/citations?user=aiC9_voAAAAJ): papers and citations
 - [Credly](https://www.credly.com/users/herwindra): verifiable certification badges
+- [Wikidata](https://www.wikidata.org/wiki/Q142365807): structured entity record (Q142365807)
 - [Microsoft Learn](https://learn.microsoft.com/en-us/users/muhammadherwindraberlian-5951/): Microsoft certifications
 - [CNCF profile site](https://cncf.herwin.my.id/)

@@ -52,6 +52,7 @@ SAME_AS = [
     "https://www.linkedin.com/in/herwindra",
     "https://github.com/herwinz",
     "https://orcid.org/0009-0002-8403-5456",
+    "https://www.wikidata.org/wiki/Q142365807",
     "https://scholar.google.com/citations?user=aiC9_voAAAAJ",
     "https://www.credly.com/users/herwindra",
     "https://learn.microsoft.com/en-us/users/muhammadherwindraberlian-5951/",
@@ -676,6 +677,7 @@ Every page above has an Indonesian version under /id/:
 - [ORCID](https://orcid.org/0009-0002-8403-5456): research record
 - [Google Scholar](https://scholar.google.com/citations?user=aiC9_voAAAAJ): papers and citations
 - [Credly](https://www.credly.com/users/herwindra): verifiable certification badges
+- [Wikidata](https://www.wikidata.org/wiki/Q142365807): structured entity record (Q142365807)
 - [Microsoft Learn](https://learn.microsoft.com/en-us/users/muhammadherwindraberlian-5951/): Microsoft certifications
 - [CNCF profile site](https://cncf.herwin.my.id/)
 """
@@ -689,7 +691,7 @@ def llms_full(data):
          "- WhatsApp: https://wa.me/6281939115544", "- Telegram: https://t.me/herwindra",
          "- X (Twitter): https://x.com/herwindrabe",
          "- ORCID: https://orcid.org/0009-0002-8403-5456", "- Google Scholar: https://scholar.google.com/citations?user=aiC9_voAAAAJ",
-         "- Credly: https://www.credly.com/users/herwindra", "- Microsoft Learn: https://learn.microsoft.com/en-us/users/muhammadherwindraberlian-5951/", f"- PDF CV: {SITE}/assets/Herwindra-DevOps-CV.pdf",
+         "- Credly: https://www.credly.com/users/herwindra", "- Wikidata: https://www.wikidata.org/wiki/Q142365807", "- Microsoft Learn: https://learn.microsoft.com/en-us/users/muhammadherwindraberlian-5951/", f"- PDF CV: {SITE}/assets/Herwindra-DevOps-CV.pdf",
          "- Location: Yogyakarta, Special Region of Yogyakarta, Indonesia (UTC+7); works remotely with teams worldwide", "",
          "## Frequently asked questions", ""]
     for q, a in data["faq"]:
