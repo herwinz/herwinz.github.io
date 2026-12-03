@@ -1,0 +1,26 @@
+name: Bing report
+
+# Manual run: prints the Bing Webmaster Tools report (sitemaps, crawl stats,
+# crawl issues, index status per URL, traffic, queries, links) to the job log.
+on:
+  workflow_dispatch:
+    inputs:
+      args:
+        description: "Extra arguments for tools/bing_report.py (e.g. --submit-sitemap, --no-urls)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests
+      - name: Bing Webmaster report
+        env:
+          BING_WEBMASTER_API_KEY: ${{ secrets.BING_WEBMASTER_API_KEY }}
+          ARGS: ${{ inputs.args }}
+        run: python3 tools/bing_report.py $ARGS
