@@ -15,17 +15,25 @@
   if (btn) {
     var onScroll = function () { btn.classList.toggle("show", window.scrollY > 320); };
     window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
+    requestAnimationFrame(onScroll);
     btn.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
   }
 
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var items = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window && !reduce) {
+    // The first callback reports what is already on screen: show it at once
+    // (no fade) so the first paint is complete; animate only later reveals.
+    var first = true;
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+        if (e.isIntersecting) {
+          if (first) e.target.classList.add("instant");
+          e.target.classList.add("in");
+          io.unobserve(e.target);
+        }
       });
+      first = false;
     }, { rootMargin: "0px 0px -8% 0px" });
     items.forEach(function (el) { io.observe(el); });
   } else {

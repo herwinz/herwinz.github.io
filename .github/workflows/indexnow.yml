@@ -14,6 +14,8 @@ permissions:
 jobs:
   submit:
     runs-on: ubuntu-latest
+    env:
+      BING_KEY: ${{ secrets.BING_WEBMASTER_API_KEY }}
     steps:
       - name: Wait for Pages build of this commit
         env:
@@ -42,3 +44,15 @@ jobs:
             -H 'Content-Type: application/json; charset=utf-8' -d "$body")
           echo "IndexNow HTTP $code"
           [ "$code" = "200" ] || [ "$code" = "202" ]
+
+      # Optional: also submit through the Bing Webmaster API. Runs only when the
+      # repository secret BING_WEBMASTER_API_KEY is set.
+      - name: Submit sitemap URLs to Bing Webmaster API
+        if: ${{ env.BING_KEY != '' }}
+        run: |
+          urls=$(curl -fsS "https://www.herwin.my.id/sitemap.xml" | grep -o '<loc>[^<]*</loc>' | sed 's/<\/*loc>//g' | grep -v '\.pdf$' | jq -R . | jq -s .)
+          body=$(jq -n --argjson urls "$urls" '{siteUrl: "https://www.herwin.my.id/", urlList: $urls}')
+          curl -fsS -X POST "https://ssl.bing.com/webmaster/api.svc/json/SubmitUrlbatch?apikey=${BING_KEY}" \
+            -H 'Content-Type: application/json; charset=utf-8' -d "$body"
+          echo
+          curl -fsS "https://ssl.bing.com/webmaster/api.svc/json/GetUrlSubmissionQuota?siteUrl=https://www.herwin.my.id/&apikey=${BING_KEY}"
