@@ -769,20 +769,25 @@ Hosting: GitHub Pages
 
 
 # ---------------------------------------------------------------- languages
-LANG_SWITCH_RE = re.compile(r'<span class="lang-switch".*?</span>\s*', re.S)
-NAV_CTA = '<a class="btn acid nav-cta"'
+LANG_OLD_RE = re.compile(r'<span class="lang-switch".*?</span>\s*', re.S)
+LANG_SWITCH_RE = re.compile(r'<nav class="lang-switch".*?</nav>\s*', re.S)
+LANG_ANCHOR = '<button class="back-to-top"'
+GLOBE = ('<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/>'
+         '<path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>')
 
 
 def lang_switch(s, en_href, id_href, current):
+    """Floating EN/ID language pill, bottom-left, mirroring the back-to-top button."""
     def a(code, href):
         on = ' class="on" aria-current="true"' if code == current else ""
-        return f'<a{on} href="{href}" hreflang="{code}" lang="{code}">{code.upper()}</a>'
-    block = ('<span class="lang-switch" role="group" aria-label="Language / Bahasa">'
-             + a("en", en_href) + a("id", id_href) + "</span>\n          ")
-    s = LANG_SWITCH_RE.sub("", s)
-    if NAV_CTA not in s:
-        raise SystemExit("nav CTA not found for language switch")
-    return s.replace(NAV_CTA, block + NAV_CTA, 1)
+        title = "English" if code == "en" else "Bahasa Indonesia"
+        return f'<a{on} href="{href}" hreflang="{code}" lang="{code}" title="{title}">{code.upper()}</a>'
+    block = ('<nav class="lang-switch" aria-label="Language / Bahasa">' + GLOBE
+             + a("en", en_href) + a("id", id_href) + "</nav>\n    ")
+    s = LANG_SWITCH_RE.sub("", LANG_OLD_RE.sub("", s))
+    if LANG_ANCHOR not in s:
+        raise SystemExit("back-to-top button not found for language switch")
+    return s.replace(LANG_ANCHOR, block + LANG_ANCHOR, 1)
 
 
 def build_languages():
@@ -798,6 +803,29 @@ def build_languages():
         src_url = PAGES[c["src"]]["url"].replace(SITE, "")
         out = i18n_id.translate(read(c["src"]), pairs)
         write(p, lang_switch(out, src_url, c["url"].replace(SITE, ""), "id"))
+
+
+# ---------------------------------------------------------------- cache busting
+def bust_assets():
+    """Append ?v=<content hash> to the stylesheet and script so browsers fetch new versions."""
+    import hashlib
+    vers = {}
+    for asset in ("assets/css/site.css", "assets/js/site.js"):
+        with open(os.path.join(ROOT, asset), "rb") as f:
+            vers[asset] = hashlib.sha1(f.read()).hexdigest()[:8]
+    for dirpath, _, files in os.walk(ROOT):
+        if "/.git" in dirpath or "/tools" in dirpath:
+            continue
+        for name in files:
+            if not name.endswith(".html"):
+                continue
+            rel = os.path.relpath(os.path.join(dirpath, name), ROOT)
+            s = read(rel)
+            out = s
+            for asset, v in vers.items():
+                out = re.sub(r'(/' + re.escape(asset) + r')(\?v=[0-9a-f]+)?"', rf'\1?v={v}"', out)
+            if out != s:
+                write(rel, out)
 
 
 # ---------------------------------------------------------------- main
@@ -824,6 +852,7 @@ def main():
     write("site.webmanifest", manifest())
     write("humans.txt", humans())
     write(f"{INDEXNOW_KEY}.txt", INDEXNOW_KEY + "\n")
+    bust_assets()
     print({k: len(v) for k, v in data.items()})
 
 
