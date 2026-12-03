@@ -449,3 +449,16 @@ a.pj-tile .pj-url { color: var(--electric); }
   .js .reveal { opacity: 1; transform: none; transition: none; }
   .lift, .btn, .social a { transition: none; }
 }
+
+/* FAQ accordion (home) */
+.faq { display: grid; gap: 14px; }
+.faq details { padding: 0; }
+.faq summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 22px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-family: var(--mono); font-weight: 600; font-size: 22px; line-height: 1; flex: none; }
+.faq details[open] summary { background: var(--acid); border-bottom: 2px solid var(--ink); }
+.faq details[open] summary::after { content: "–"; }
+.faq summary h3 { margin: 0; font-size: clamp(17px, 2vw, 21px); letter-spacing: -0.02em; line-height: 1.25; }
+.faq details p { margin: 0; padding: 18px 22px 22px; color: var(--ink-soft); }
+.faq details p a { color: var(--electric); font-weight: 600; }
+.faq summary:focus-visible { outline: 3px solid var(--electric); outline-offset: 2px; }

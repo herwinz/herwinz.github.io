@@ -1,0 +1,11 @@
+/* TEAM */
+Owner: Herwindra Berlian
+Role: DevOps & Cloud Engineer
+Contact: berlianherwindra@gmail.com
+LinkedIn: https://www.linkedin.com/in/herwindra
+From: Yogyakarta, Indonesia
+
+/* SITE */
+Last update: 2026-12-03
+Standards: HTML5, CSS3, schema.org JSON-LD, llms.txt
+Hosting: GitHub Pages

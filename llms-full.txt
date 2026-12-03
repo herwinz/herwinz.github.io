@@ -1,0 +1,247 @@
+# Herwindra Berlian — full profile
+
+> Herwindra Berlian (Ir. Muhammad Herwindra Berlian, S.ST., M.Eng., IPM, ASEAN Eng.) is an Indonesian DevOps & Cloud Engineer and CNCF Kubestronaut with 9+ years of experience in cloud infrastructure, Kubernetes, CI/CD, GitOps, and automation across AWS, Google Cloud, and Azure. Based in Yogyakarta, Indonesia (UTC+7), working remotely with teams worldwide.
+
+Canonical URL: https://www.herwin.my.id/  
+Full name: Ir. Muhammad Herwindra Berlian, S.ST., M.Eng., IPM, ASEAN Eng.  
+Last updated: 2026-12-03
+
+## Contact
+
+- Email: berlianherwindra@gmail.com
+- LinkedIn: https://www.linkedin.com/in/herwindra
+- GitHub: https://github.com/herwinz
+- WhatsApp: https://wa.me/6281939115544
+- Telegram: https://t.me/herwindra
+- ORCID: https://orcid.org/0009-0002-8403-5456
+- PDF CV: https://www.herwin.my.id/assets/Herwindra-DevOps-CV.pdf
+- Location: Yogyakarta, Special Region of Yogyakarta, Indonesia (UTC+7); works remotely with teams worldwide
+
+## Frequently asked questions
+
+### Who is Herwindra Berlian?
+
+Herwindra Berlian (full name Ir. Muhammad Herwindra Berlian, S.ST., M.Eng., IPM, ASEAN Eng.) is an Indonesian DevOps & Cloud Engineer and CNCF Kubestronaut with 9+ years of experience in cloud infrastructure, Kubernetes, CI/CD, and automation across AWS, Google Cloud, and Azure. Herwindra is based in Yogyakarta, Indonesia, and works remotely with teams worldwide.
+
+### What roles is Herwindra Berlian a fit for?
+
+DevOps Engineer, Cloud Engineer, Site Reliability Engineer (SRE), Platform Engineer, and Cloud Architect roles. Core strengths are Kubernetes platforms, Terraform infrastructure as code, GitOps with ArgoCD and FluxCD, CI/CD with GitHub Actions and GitLab CI, observability with Prometheus, Grafana, and Datadog, secret management with HashiCorp Vault, cloud migration, and cloud cost optimization.
+
+### Where does Herwindra Berlian work now?
+
+Since 2025, Herwindra has been a DevOps Engineer at Gardeneur Inc. / HubOn, working on a Google Cloud to Azure migration, infrastructure as code, deployment automation, and environment management. Before that: System Engineer, SRE, and DevOps Engineer at Privy.ID (2023–2025), and System Engineer, System Architect, and Software Engineer at PT Sinergi Informatika Semen Indonesia (2016–2023).
+
+### Which certifications has Herwindra Berlian earned?
+
+29 professional certifications from 10 issuers, including CNCF Kubestronaut (CKA, CKAD, CKS, KCNA, KCSA), Google Cloud Professional Cloud Architect and Professional Cloud DevOps Engineer, AWS Certified Solutions Architect – Associate, Microsoft Certified: Azure Developer Associate, Alibaba Cloud, Nutanix NCP-MCI, GitHub Foundations, Insinyur Profesional Madya (IPM), and ASEAN Engineer. Each one links to a verification page on the certifications page.
+
+### What is Herwindra Berlian's educational background?
+
+Master of Engineering (M.Eng.) in Information Technology from Universitas Gadjah Mada (GPA 3.72 / 4.00), the Professional Engineer Program (Ir.) in Informatics Engineering at Diponegoro University (GPA 3.95 / 4.00), and a Bachelor of Applied Science (S.ST.) in Computer Engineering from the Electronic Engineering Polytechnic Institute of Surabaya (PENS). Herwindra is also an IEEE author with 11 papers and preprints on cloud automation and reliability.
+
+### How can recruiters contact Herwindra Berlian?
+
+Email berlianherwindra@gmail.com, connect on LinkedIn, or message on WhatsApp. A printable resume is available as a PDF CV, and the full background is on the CV page. Time zone: UTC+7 (Western Indonesia Time).
+
+## Work experience
+
+- **DevOps Engineer**, HubOn (2025 – present): Google Cloud to Azure migration, infrastructure as code, deployment automation, and environment management.
+- **System Engineer, Site Reliability Engineer, and DevOps Engineer**, Privy.ID (2023 – 2025): Cloud infrastructure, GitOps, Terraform modules, Kubernetes, CI/CD, observability, secret management, and cost optimization across Google Cloud and AWS.
+- **System Architect**, PT Sinergi Informatika Semen Indonesia (2021 – 2023): Introduced DevOps practices, containerization, GitLab CI/CD, AWS services, and scalable architecture for enterprise platforms.
+- **System Engineer**, PT Sinergi Informatika Semen Indonesia (2018 – 2020): Hybrid Windows and Linux infrastructure, backup and release automation, monitoring with Prometheus, Zabbix, and Nagios.
+- **Software Engineer**, PT Sinergi Informatika Semen Indonesia (2016 – 2017): Enterprise web applications with Laravel, CodeIgniter, Vue.js, Bootstrap, and React Native.
+
+## Education
+
+- **Master of Engineering (M.Eng.) in Information Technology**, Universitas Gadjah Mada (2024 – 2026). GPA 3.72 / 4.00. Thesis: Cloud Sizing Automation for Platform-as-a-Service Based on Historical Analysis.
+- **Professional Engineer Program (Ir.) in Informatics Engineering**, Universitas Diponegoro (2026 – 2026). GPA 3.95 / 4.00. Professional project: Evaluation of Cloud-Native Infrastructure Migration and Modernization Strategy Based on the Azure Well-Architected Framework (Case Study: Logistics Platform).
+- **Bachelor of Applied Science (S.ST.) in Computer Engineering**, Politeknik Elektronika Negeri Surabaya (2012 – 2016). GPA 3.40 / 4.00. Final project: Design and Implementation of an Open Platform Cyber-Physical-Human System.
+- Professional Engineer (IPM), Informatics Engineering, Persatuan Insinyur Indonesia (2025 – 2026).
+- Professional Courses, Computer Engineering, Institut Pembangunan Surabaya (2011 – 2012).
+- Vocational High School, Computer and Informatics Engineering, SMKN 2 Buduran Sidoarjo (2009 – 2012).
+
+## Skills
+
+- Cloud and infrastructure: Google Cloud, AWS, Azure, Terraform, Helm, NGINX, OPNsense, Linux, Windows Server
+- DevOps and automation: GitLab CI, GitHub Actions, ArgoCD, FluxCD, GitOps, Kubernetes, Docker, HashiCorp Vault, SonarQube, Python, Golang, Bash
+- Database and observability: PostgreSQL, MySQL, SQL Server, AlloyDB, Redis, MinIO, Firestore, Rook Ceph, Prometheus, Grafana, Datadog, Kwatch, Botkube, Uptime Kuma, Nagios
+
+## Certifications
+
+- **CNCF Kubestronaut** — The Linux Foundation; issued November 2025; credential ID e71fffc9-4828-4e1e-97bb-f43f1f1e65fb. Verify: https://www.credly.com/badges/e71fffc9-4828-4e1e-97bb-f43f1f1e65fb/linked_in_profile
+- **Certified Kubernetes Security Specialist (CKS)** — The Linux Foundation; issued November 2025; expires November 2027; credential ID LF-nlf0aarae0. Verify: https://www.credly.com/badges/e08dbf4d-ef08-43f8-bf2c-f3ed79bf2e34/
+- **Certified Kubernetes Administrator (CKA)** — The Linux Foundation; issued November 2024; expires November 2026; credential ID LF-uo188n19yr. Verify: https://www.credly.com/badges/fea7ba83-5aa3-4bf2-9901-c50d71976648
+- **Certified Kubernetes Application Developer (CKAD)** — The Linux Foundation; issued March 2025; expires March 2027; credential ID LF-zt4u0jvc1j. Verify: https://www.credly.com/badges/4d6ce8e4-be5e-4779-a61f-4bc998d96af9
+- **Kubernetes and Cloud Native Associate (KCNA)** — The Linux Foundation; issued March 2025; expires March 2027; credential ID LF-3k8jj5e8uc. Verify: https://www.credly.com/badges/3a8997b4-f008-4536-9cef-01b194840cac
+- **Kubernetes and Cloud Native Security Associate (KCSA)** — The Linux Foundation; issued May 2025; expires May 2027; credential ID LF-ol2wi3sp8p. Verify: https://www.credly.com/badges/460e2c3d-8b61-4c40-9bd9-90aee940ecec
+- **Professional Cloud Architect** — Google Cloud Platform; issued October 2023; expires October 2025; credential ID 2cb81b0291d143d18034390f1aadf898. Verify: https://www.credly.com/badges/18e01727-b167-496e-97ee-89a9dd6345c0
+- **Professional Cloud DevOps Engineer** — Google Cloud Platform; issued December 2023; expires December 2025; credential ID 2e3025d9b287434cbb98049afd415c80. Verify: https://www.credly.com/badges/d6e5b6ec-8c0f-49af-9b31-5989762deecd
+- **Professional Cloud Database Engineer** — Google Cloud Platform; issued February 2024; expires February 2026; credential ID 7d61ed01dc9d4fe4a436daa7e5b4de18. Verify: https://www.credly.com/badges/d2bfea10-212d-4ddc-93aa-0ee6e1c048a2
+- **Associate Cloud Engineer** — Google Cloud Platform; issued September 2023; expires September 2026; credential ID 569b9cf7179e440597b68888cf777466. Verify: https://www.credly.com/badges/20e1b95e-8a78-48e7-b8e6-e2587005335f
+- **AWS Certified Solutions Architect - Associate** — Amazon Web Services; issued June 2025; expires June 2028; credential ID 5ad76914cd274e0cb4ed2ce3b8b3ea5b. Verify: https://www.credly.com/badges/da2154b6-afcc-4812-b892-a860ba5bd372/linked_in_profile
+- **AWS Certified Cloud Practitioner** — Amazon Web Services; issued December 2023; expires December 2026; credential ID WF3XGLVDSEQ4QSGW. Verify: https://www.credly.com/badges/368a2b9e-2e2a-4f2a-baa0-c5c8ce0f1769/
+- **Microsoft Certified: Azure AI Fundamentals** — Microsoft Azure; issued June 2025; credential ID 79210E5973658374. Verify: https://learn.microsoft.com/api/credentials/share/id-id/MuhammadHerwindraBerlian-7048/79210E5973658374
+- **Microsoft Certified: Information Security Administrator Associate** — Microsoft Azure; issued June 2025; expires June 2026; credential ID C6C2B5ECE2AD9CDA. Verify: https://learn.microsoft.com/id-id/users/muhammadherwindraberlian-1353/credentials/c6c2b5ece2ad9cda
+- **Microsoft Certified: Azure Developer Associate** — Microsoft Azure; issued June 2025; expires June 2026; credential ID 706528FC4F61BDE5. Verify: https://learn.microsoft.com/api/credentials/share/en-us/MuhammadHerwindraBerlian-5951/706528FC4F61BDE5?sharingId
+- **Microsoft Certified: Azure Fundamentals** — Microsoft Azure; issued March 2024; credential ID 23A1D5D7E16DAA. Verify: https://learn.microsoft.com/en-us/users/mherwindrab/credentials/23a1d5d7e16daa
+- **Alibaba Cloud Certified Associate: Cloud Engineer** — Alibaba Cloud; issued September 2025; expires September 2027; credential ID IACA13250900222855L. Verify: https://edu.alibabacloud.com/clouder/Certificate/search?type=1&num=IACA13250900222855L
+- **ACA System Operator Certification** — Alibaba Cloud; issued April 2025; expires April 2027; credential ID IACA06250400206618L. Verify: https://edu.alibabacloud.com/clouder/Certificate/search?type=1&num=IACA06250400206618L
+- **ACA Cloud Security Certification** — Alibaba Cloud; issued October 2024; expires October 2026; credential ID IACA02241000167925L. Verify: https://edu.alibabacloud.com/clouder/Certificate/search?type=1&num=IACA02241000167925L
+- **ACP Big Data Certification** — Alibaba Cloud; issued July 2024; expires July 2026; credential ID IACP03240700125453. Verify: https://edu.alibabacloud.com/clouder/Certificate/search?type=1&num=IACP03240700125453
+- **ACA Big Data Certification** — Alibaba Cloud; issued June 2024; expires June 2026; credential ID IACA03240600122704L. Verify: https://edu.alibabacloud.com/clouder/Certificate/search?type=1&num=IACA03240600122704L
+- **ACA Cloud Computing Certification** — Alibaba Cloud; issued February 2024; expires February 2026; credential ID IACA01240200111584L. Verify: https://edu.alibabacloud.com/clouder/Certificate/search?type=1&num=IACA01240200111584L
+- **Nutanix Certified Professional (NCP-MCI)** — Nutanix; issued July 2024; expires July 2026; credential ID b38918ee-8cbf-4e31-9291-570335986282. Verify: https://www.credly.com/badges/b38918ee-8cbf-4e31-9291-570335986282
+- **Nutanix Certified Associate (NCA)** — Nutanix; issued June 2024; expires June 2026; credential ID fc8c0d37-c6a3-4641-8c2c-85aa69510d83. Verify: https://www.credly.com/badges/fc8c0d37-c6a3-4641-8c2c-85aa69510d83
+- **Oracle Cloud Infrastructure Certified** — Oracle; issued March 2024; expires March 2026; credential ID CF5236A7. Verify: https://catalog-education.oracle.com/pls/certview/sharebadge?id=CF5236A7DA014D39906E717F95DF43102DCF99CC84802650B3DECF2AF2F4716C
+- **GitHub Foundations Certification** — GitHub; issued December 2024; expires December 2027; credential ID e656d14b-ab0a-4867-8253-92adf24ef32c. Verify: https://www.credly.com/badges/e656d14b-ab0a-4867-8253-92adf24ef32c
+- **IT Project Supervisor** — Badan Nasional Sertifikasi Profesi (BNSP); issued December 2022; expires December 2025; credential ID 702092511500354632022. Verify: https://sertifikasi.lsptik.or.id/media/sertifikat?file=sfdpn_10546066.jpg
+- **Insinyur Profesional Madya (IPM)** — Indonesian Engineers Association (PII); issued February 2026; expires February 2031. Verify: https://updmember.pii.or.id/assets/SKIP/KTA-107544-Muhammad_Herwindra_Berlian.pdf
+- **ASEAN Eng. (ASEAN Engineer)** — Indonesian Engineers Association (PII); issued June 2026; lifetime. Verify: https://aer.afeo.org/find-engineer
+
+## Publications
+
+- Herwindra Berlian; Ridi Ferdiana; Guntur Dharma Putra. "Proactive Cloud Sizing Automation for Platform-as-a-Service using Historical Workload Analysis". IEEE, 2025-12-25. https://ieeexplore.ieee.org/document/11308870
+- Herwindra Berlian. "Cloud Resource Utilization Classification Using Decision Tree and Random Forest Models". TechRxiv, 2025-11-21. DOI: 10.36227/techrxiv.176369770.05029740. https://www.techrxiv.org/doi/full/10.36227/techrxiv.176369770.05029740/v1
+- Herwindra Berlian. "Deep Learning-Based Failure Detection and Log Classification in Cloud-Native Microservices Environments". TechRxiv, 2025-11-21. DOI: 10.36227/techrxiv.176369778.88172124. https://www.techrxiv.org/doi/full/10.36227/techrxiv.176369778.88172124/v1
+- Herwindra Berlian. "Utilization Of Cloud Computing In Data Management Strategy To Support Smart City Success". TechRxiv, 2025-11-21. DOI: 10.36227/techrxiv.176369779.92207158. https://www.techrxiv.org/doi/full/10.36227/techrxiv.176369779.92207158/v1
+- Herwindra Berlian. "Modeling and Simulation of Mercury Biomagnification in Aquatic Food Chains". TechRxiv, 2025-11-21. DOI: 10.36227/techrxiv.176369868.84174136. https://www.techrxiv.org/doi/full/10.36227/techrxiv.176369868.84174136/v1
+- Herwindra Berlian. "A Systematic Review on Cloud Sizing Automation for PaaS Using Historical Workload Analysis". TechRxiv, 2025-11-20. DOI: 10.36227/techrxiv.176366473.33006194. https://www.techrxiv.org/doi/full/10.36227/techrxiv.176366473.33006194/v1
+- Herwindra Berlian. "A Fuzzy-RST Based Classification Framework for Cloud Workload Resource Status Prediction". TechRxiv, 2025-11-14. DOI: 10.36227/techrxiv.176315598.87610895. https://www.techrxiv.org/doi/full/10.36227/techrxiv.176315598.87610895/v1
+- Febryan Cahya Permana; Herwindra Berlian. "Barriers to Developing an Effective e-Government Strategy: A Case Study of the Audit Board of the Republic of Indonesia". TechRxiv, 2025-11-14. DOI: 10.36227/techrxiv.176315289.96218906. https://www.techrxiv.org/doi/full/10.36227/techrxiv.176315289.96218906/v1
+- Abid Famasya Abdillah; Herwindra Berlian; Yohanes Yohanie Fridelin Panduman; Muhammad Aditya Wildan Akbar; Marlanisa Arifatul Afifah; Anang Tjahjono; Sritrusta Sukaridhoto; Shiori Sasaki. "Design and Development of Low Cost Coral Monitoring System for Shallow Water Based on Internet of Underwater Things". JTEC, 2017-06-01. https://jtec.utem.edu.my/jtec/article/view/2406/
+- Herwindra Berlian; Tegar Esa Rindang Sahputra; Buyung Jofi Wahana Ardi; Luhung Wahya Dzatmika; Adnan Rachmat Anom Besari; Rahardhita Widyatra Sudibyo. "Design and Implementation of Smart Environment Monitoring and Analytics in Real-Time System Framework Based on Internet of Underwater Things and Big Data". IEEE, 2017-02-23. https://ieeexplore.ieee.org/document/7861040
+- Adnan Rachmat Anom Besari; Sritrusta Sukaridhoto; Iwan Kurnianto Wibowo; Herwindra Berlian; M.A. Wildan Akbar; F. P. Yohanes Yohanie. "Preliminary Design of Interactive Visual Mobile Programming on Educational Robot ADROIT V1". IEEE, 2017-02-23. https://ieeexplore.ieee.org/document/7861057
+
+## Projects
+
+### DevOps Engineering at HubOn (Aug 2025 – Present)
+
+- API Service: https://api.letshubon.com/
+- Route Service: https://route.letshubon.com/
+- Shopify Integration: https://localpickup.letshubon.com/
+- HubWebShop: https://letshubshop.com/
+- Main Website: https://www.letshubon.com/
+
+### DevOps Engineering at Privy.ID (Feb 2023 – Jun 2025)
+
+- Privy Sign: https://privy.id/
+- Privy Pass: https://privypass.id/
+- Privy Chat: https://privychat.id/
+- Privy Tools: https://privytool.id/
+- Privy Test: https://privytest.id/
+- Privy Mail: https://privymail.id/
+- Privy Dev: https://privydev.id/
+- Adonara: https://internal-adonara-dashboard.privy.id/
+- Carstensz: https://super-app.privy.id/
+- Privy Project: https://dcindonesia.com/
+- Privy Lite: https://privynow.com/
+- Privy Insight: https://privyinsight.id/
+- Privy Infra: https://privyinfra.id/
+- Privy Corp: https://corp.privy.id/
+- Privy Australia: https://privy.com.au/
+- Privy Internal
+- Privy Security
+- Avengers
+- Privy Mobile Android: https://play.google.com/store/apps/details?id=com.privygate.privyid
+- Privy Mobile iOS: https://apps.apple.com/id/app/privy-digital-signature/id1218828609
+
+### System Architect at SISI.ID Projects (Sep 2016 – Feb 2023)
+
+- HC Analytics Portal for the Ministry of State-Owned Enterprises: https://hc.bumn.go.id/
+- BIOFARMA E-Procurement (BICEPS): https://vendors.biofarma.co.id/vendors
+- Semen Indonesia SHE: https://shesig.sig.id/
+- Semen Indonesia E-Insurance
+- PTPN Integrated Procurement System: https://ips.ptpn.id/login
+- Enterprise Risk Management System
+- Semen Indonesia Mobile Approval: https://play.google.com/store/apps/details?id=id.sisis.luhur.approval.prod&hl=id
+- Semen Indonesia Mobile CRM: https://play.google.com/store/apps/details?id=sisi.aksestoko.mobile.atscorsale.prod&hl=id
+- Semen Indonesia Mobile PARADIGMA
+- Semen Indonesia K3 Penalty System
+- Semen Indonesia CDL (Centralized Design Learning)
+- Semen Indonesia E-GRCA
+- Semen Indonesia PMS (Performance Management System)
+- Enhancement Performance Management System
+- Engineering Cost Estimate System
+- AeroGMF E-Parking
+- Semen Indonesia SHE Mobile: https://apkpure.com/she-mobile/id.sisi.sheprod
+- Centralized Approval and Rejection iOS Mobile
+- Semen Indonesia PPH 21 Enhancement
+- Enterprise Compensation Management System
+- Web Reconciliation (WCM) PT Pupuk Indonesia: https://rekonsiliasi.pupuk-indonesia.com/
+- Java Developer Consulting ABM Investama
+- Budgeting Application PTPN 6
+- Bank Jatim Web and Mobile E-Recruitment: https://apps.apple.com/us/app/e-recruitment-jatim/id1506143906
+- SAFEINS and SAFEINS v2 (Safety Health Environment Integrated System)
+
+### Side Projects at Bachelor Degree (Aug 2012 – Aug 2016)
+
+- Integrated School Information System: https://summaedu.net/
+- bumdesa.online: https://www.bumdesa.online/
+- bukuntukpapua.org: https://bukuntukpapua.org/
+- cvwiraniaga.com: https://cvwiraniaga.com/
+- mallo.id: https://mallo.id/
+- nitip.net: https://nitip.net/
+- Firdaus Music App
+- MedC App: https://play.google.com/store/apps/details?id=com.genc.medc&hl=en
+- MoeslemGo App
+- Password Management App
+- bentengjasa.co.id: https://bentengjasa.co.id/
+- masmomedia.com: https://masmomedia.com/
+- si-mice.com: https://si-mice.com/
+- dc-indonesia.com: https://dc-indonesia.com/
+- e-Reflexology App
+- H&K Wedding App: https://herwintika.id/
+- Smart Environment Monitoring and Analytics in Real-Time System: https://er2c.pens.ac.id/underwater.php
+- RoboViper (Robotics Visual Programmer) App: https://apkpure.com/roboviper/com.dev.visualprogrammer/
+- Watchman App
+- Prayer Room App: https://ruangibadah.com/
+- Travel Order Verification System
+- PENSHIP Autonomous Robot: https://www.instagram.com/penship.team
+- XUPR Digital Magazine: https://www.facebook.com/XUPRmagz/
+- EVO Digital Magazine
+
+## Awards and honors
+
+- 2026 — **Professional Engineer Recognition**. Ir. Muhammad Herwindra Berlian, S.ST., M.Eng., IPM, ASEAN Eng. Professional engineer recognition and designation in 2026.
+- 2024 — **Scholarship Awardee S2 Kominfo 2024**. Issued by the Ministry of Communication and Informatics of the Republic of Indonesia, July 2024.
+- 2017 — **Finalist, PT SISI Innovation Works Program (Technovation)**. Issued by PT Sinergi Informatika Semen Indonesia, October 2017. Innovation program for market-ready product development.
+- 2016 — **1st Winner, Five-Field Student Creativity Program Expo**. Issued by PENS for the Student Creativity Program category.
+- 2016 — **PENS Representative, National Student Scientific Week Investment**. National student scientific program.
+- 2016 — **Paper Accepted, Advanced Research in Electronic Engineering and Information Technology International Conference**. International Journal Engineer.
+- 2015 — **Best Exhibitors, Google Hack Fair 2015**. Issued by Google Indonesia, December 2015. Google TOP Apps.
+- 2015 — **Merit Award, Asia Pacific ICT Alliance Award (APICTA) 2015**. Issued by APICTA, November 2015. Tertiary Student Project category.
+- 2015 — **2nd Winner, Industry Creative Festival INCREFEST 2015**. Issued by the Ministry of Industry of the Republic of Indonesia, November 2015. GeekoSoftware in the startup software category.
+- 2015 — **Scholarship Awardee PPA 2015**. Issued by the Ministry of Higher Education, Science, and Technology of the Republic of Indonesia, September 2015.
+- 2015 — **1st Winner, Applicative Robot Category, Indonesia ICT Award (INAICTA) 2015**. Issued by the Ministry of Communication and Informatics of the Republic of Indonesia, September 2015.
+- 2015 — **Top 3 Innovation Category, Imagine Cup Indonesia 2015**. Issued by Microsoft Indonesia, March 2015. Microsoft innovation product category.
+- 2015 — **2nd Winner, UIN Micro Developing Competition (UMDC)**. Issued by UIN Syarif Hidayatullah Jakarta. Microsoft application development category.
+- 2015 — **East Java Inspiring Youth 2015 Representative**. Issued by the Youth and Sports Office of East Java Province. East Java youth forum.
+- 2015 — **Top 5 Finalist, Islam ICT Fair 2015**. Issued by the Faculty of Computer Science, Universitas Indonesia. Application development category.
+- 2015 — **Top 10, Student Entrepreneurship Program 2015**. Entrepreneurship and technopreneur category.
+- 2015 — **3rd Winner, National Electrical Design Competition 2015**. Issued by Institut Teknologi Sepuluh Nopember. Education game and mobile phone application category.
+- 2015 — **Indonesia Delegate, ASEAN Youth Collaboration Festival**. ICT forum, Young Engineer and Scientist Summit, and ASEAN Camping Ground.
+- 2015 — **Best Poster, 17th International Electronics Symposium IEEE**. Emerging technology on electronic and information category.
+- 2014 — **Top 75 Apps, BestAppsID 2014 Hackathon**. Issued by PT Telkom Indonesia, Bandung, November 2014. Application development category.
+- 2014 — **Best Team Cluster Train, Young Engineer Summit**. Issued by Institut Teknologi Sepuluh Nopember. National engineering student forum in transportation.
+- 2013 — **1st Winner and Best Design, KKCTBN Roboboat Competition**. Issued by the Directorate General of Higher Education, November 2013. Autonomous roboboat category.
+- 2013 — **Scholarship Awardee YTA 2013**. Issued by Yayasan Toyota Astra, January 2013, for active students in the PENS robotics team.
+- 2013 — **1st Winner, ITCE HIMIT PENS Shirt Design Competition**. Graphic design category.
+- 2012 — **1st Winner, Digital Magazine Competition 2012**. Issued by PT Jawa Media Komputama / Komputek, Jawa Pos, February 2012.
+- 2012 — **2nd Winner, Digital Magazine Competition Enumeration PENS**. Digital magazine category.
+- 2012 — **Finalist, East Java Student Skills Competition**. Issued by the East Java Provincial Education Office. IT / Networking Support category.
+- 2011 — **Finalist, East Java Student Skills Competition**. Issued by the East Java Provincial Education Office. IT / Networking Support category.
+- 2011 — **4th Winner, Digital Magazine Competition**. Issued by PT Jawa Media Komputama / Komputek, Jawa Pos. Digital magazine category.
+- 2011 — **4th Winner, Game Competition IT Super Challenge 2**. Issued by PT Jawa Media Komputama / Komputek, Jawa Pos. Game competition category.
+
+## Teaching and mentoring
+
+- 2024 · DevOps Instructor: Container Management and Orchestration with Docker and Kubernetes, AWS-supported Cloud Engineer program by SEAL (Kampus Merdeka). Trained 100 participants from 59 universities; highest-rated mentor in the mid-program survey.
+- 2024 · DevOps Instructor: Introduction to DevOps, Haltev IT Learning Center and Catur Insan Cendekia University.
+- 2024 · Guest lecturer: Practical Agile and DevOps in Industry, Padang Institute of Technology.
+- 2018 · Guest lecturer: Career preparation in startup and corporate software engineering, PENS.
+- 2025 – present · Mentor at CertDirectory.io; 2024 – present · Mentor at Dealls - Jobs and Mentoring.
+
+## Languages and test scores
+
+- English (active), Indonesian (native), Javanese (active).
+- TOEFL ITP 547 (April 2026); Bappenas Academic Potential Test 618; UGM Graduate Academic Potential Test (PAPs) 584.
