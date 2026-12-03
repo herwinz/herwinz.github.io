@@ -462,3 +462,14 @@ a.pj-tile .pj-url { color: var(--electric); }
 .faq details p { margin: 0; padding: 18px 22px 22px; color: var(--ink-soft); }
 .faq details p a { color: var(--electric); font-weight: 600; }
 .faq summary:focus-visible { outline: 3px solid var(--electric); outline-offset: 2px; }
+
+/* Language switch (EN / ID) */
+.lang-switch { display: inline-flex; margin-left: 8px; border: 2px solid var(--ink); background: var(--paper); box-shadow: 3px 3px 0 var(--ink); }
+.nav .lang-switch a { padding: 6px 10px; border: 0; font-weight: 600; }
+.nav .lang-switch a + a { border-left: 2px solid var(--ink); }
+.nav .lang-switch a.on { background: var(--ink); color: var(--acid); }
+.nav .lang-switch a:not(.on):hover { background: var(--acid); }
+@media (max-width: 900px) {
+  .lang-switch { margin: 12px 0 0; align-self: flex-start; }
+  .nav .lang-switch a { padding: 10px 18px; border-bottom: 0; }
+}

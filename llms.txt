@@ -23,6 +23,8 @@ Key facts:
 - [Certifications](https://www.herwin.my.id/certifications/): 29 certifications with verification links
 - [Publications](https://www.herwin.my.id/publications/): IEEE, JTEC, and TechRxiv papers with DOIs
 - [Awards](https://www.herwin.my.id/awards/): 30 scholarships, honors, and competition results
+- [Beranda (Bahasa Indonesia)](https://www.herwin.my.id/id/): Indonesian version of the home page and recruiter FAQ
+- [CV (Bahasa Indonesia)](https://www.herwin.my.id/id/cv/): Indonesian version of the CV
 
 ## Downloads
 

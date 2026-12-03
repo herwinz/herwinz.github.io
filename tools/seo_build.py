@@ -22,6 +22,10 @@ import html
 import json
 import os
 import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import i18n_id  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://www.herwin.my.id"
@@ -210,7 +214,41 @@ PAGES = {
         "og_desc": "Scholarships, honors, and competition wins from 2011 to 2026.",
         "og_type": "website", "page_type": "CollectionPage", "crumb": "Awards",
     },
+    "id/index.html": {
+        "url": SITE + "/id/", "lang": "id", "src": "index.html",
+        "title": "Herwindra Berlian | DevOps & Cloud Engineer Indonesia",
+        "desc": "Herwindra Berlian: DevOps & Cloud Engineer dan CNCF Kubestronaut asal Yogyakarta. 9+ tahun "
+                "di Kubernetes, Terraform, CI/CD, AWS, GCP, dan Azure.",
+        "og_title": "Herwindra Berlian — DevOps & Cloud Engineer, CNCF Kubestronaut",
+        "og_desc": "Pengalaman 9+ tahun membangun infrastruktur cloud, platform Kubernetes, dan CI/CD di AWS, "
+                   "Google Cloud, dan Azure. CV, proyek, 29 sertifikasi, publikasi IEEE.",
+        "og_type": "profile", "page_type": "ProfilePage", "crumb": None,
+    },
+    "id/cv/index.html": {
+        "url": SITE + "/id/cv/", "lang": "id", "src": "cv/index.html",
+        "title": "CV Herwindra Berlian — DevOps & Cloud Engineer",
+        "desc": "CV Herwindra Berlian: DevOps Engineer di HubOn, eks-SRE Privy.ID, CNCF Kubestronaut. M.Eng "
+                "UGM (IPK 3.72), Ir. Undip (IPK 3.95). Keahlian dan CV PDF.",
+        "og_title": "CV Herwindra Berlian — DevOps & Cloud Engineer",
+        "og_desc": "Pengalaman, pendidikan, keahlian, pelatihan, dan skor tes Herwindra Berlian. Unduh CV PDF.",
+        "og_type": "profile", "page_type": "ProfilePage", "crumb": "CV",
+    },
 }
+
+# English URL -> Indonesian URL for pages that have a translation.
+ALTERNATES = {SITE + "/": SITE + "/id/", SITE + "/cv/": SITE + "/id/cv/"}
+
+
+def lang_of(cfg):
+    return cfg.get("lang", "en")
+
+
+def alternates(cfg):
+    """(en_url, id_url) when the page has a translation, else None."""
+    for en, idn in ALTERNATES.items():
+        if cfg["url"] in (en, idn):
+            return en, idn
+    return None
 
 
 # ---------------------------------------------------------------- helpers
@@ -317,8 +355,8 @@ def parse_awards():
     return out
 
 
-def parse_faq():
-    s = read("index.html")
+def parse_faq(path="index.html"):
+    s = read(path)
     return [(text(q), text(a)) for q, a in
             re.findall(r"<summary><h3>(.*?)</h3></summary>\s*<p>(.*?)</p>", s, re.S)]
 
@@ -396,13 +434,14 @@ def website():
     return {"@type": "WebSite", "@id": WID, "url": SITE + "/", "name": NAME,
             "alternateName": ["herwin.my.id", "Herwindra Berlian Portfolio"],
             "description": "Official portfolio and CV of Herwindra Berlian, DevOps & Cloud Engineer.",
-            "inLanguage": "en", "publisher": {"@id": PID}, "author": {"@id": PID},
+            "inLanguage": ["en", "id"], "publisher": {"@id": PID}, "author": {"@id": PID},
             "copyrightHolder": {"@id": PID}}
 
 
-def breadcrumb(url, crumb):
+def breadcrumb(url, crumb, lang="en"):
+    home = ("Beranda", SITE + "/id/") if lang == "id" else ("Home", SITE + "/")
     return {"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+        {"@type": "ListItem", "position": 1, "name": home[0], "item": home[1]},
         {"@type": "ListItem", "position": 2, "name": crumb, "item": url}]}
 
 
@@ -410,7 +449,7 @@ def webpage(path, cfg):
     url = cfg["url"]
     pg = {"@type": cfg["page_type"], "@id": url + "#webpage", "url": url, "name": cfg["title"],
           "description": cfg["desc"], "isPartOf": {"@id": WID}, "about": {"@id": PID},
-          "inLanguage": "en", "dateModified": TODAY,
+          "inLanguage": lang_of(cfg), "dateModified": TODAY,
           "primaryImageOfPage": {"@type": "ImageObject", "url": OG_IMAGE, "width": 1200, "height": 630},
           "author": {"@id": PID}}
     if cfg["page_type"] == "ProfilePage":
@@ -427,14 +466,14 @@ def item_list(url, name, elements):
 
 def graph_for(path, cfg, data):
     url = cfg["url"]
-    full = path in ("index.html", "cv/index.html")
+    full = path in ("index.html", "cv/index.html", "id/index.html", "id/cv/index.html")
     g = [website(), webpage(path, cfg), person(full)]
     if cfg["crumb"]:
-        g.append(breadcrumb(url, cfg["crumb"]))
-    if path == "index.html":
+        g.append(breadcrumb(url, cfg["crumb"], lang_of(cfg)))
+    if path in ("index.html", "id/index.html"):
         g.append({"@type": "FAQPage", "@id": url + "#faq", "isPartOf": {"@id": url + "#webpage"},
                   "mainEntity": [{"@type": "Question", "name": q,
-                                  "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in data["faq"]]})
+                                  "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in parse_faq(path)]})
     elif path == "certifications/index.html":
         els = []
         for c in data["certs"]:
@@ -491,12 +530,19 @@ def head_block(path, cfg, data):
         f'<link rel="canonical" href="{url}">',
         '<link rel="alternate" type="text/plain" title="LLM-readable profile" href="/llms.txt">',
     ]
-    if path == "index.html":
+    alt = alternates(cfg)
+    if alt:
+        L += [f'<link rel="alternate" hreflang="en" href="{alt[0]}">',
+              f'<link rel="alternate" hreflang="id" href="{alt[1]}">',
+              f'<link rel="alternate" hreflang="x-default" href="{alt[0]}">']
+    if path in ("index.html", "id/index.html"):
         L += [f'<link rel="me" href="{u}">' for u in REL_ME]
         L.append(f'<link rel="me" href="mailto:{EMAIL}">')
     L += [
         f'<meta property="og:type" content="{cfg["og_type"]}">',
-        '<meta property="og:locale" content="en_US">',
+        f'<meta property="og:locale" content="{"id_ID" if lang_of(cfg) == "id" else "en_US"}">',
+        *([f'<meta property="og:locale:alternate" content="{"en_US" if lang_of(cfg) == "id" else "id_ID"}">']
+          if alt else []),
         f'<meta property="og:site_name" content="{NAME}">',
         f'<meta property="og:title" content="{esc(cfg["og_title"])}">',
         f'<meta property="og:description" content="{esc(cfg["og_desc"])}">',
@@ -568,6 +614,8 @@ Key facts:
 - [Certifications]({SITE}/certifications/): 29 certifications with verification links
 - [Publications]({SITE}/publications/): IEEE, JTEC, and TechRxiv papers with DOIs
 - [Awards]({SITE}/awards/): 30 scholarships, honors, and competition results
+- [Beranda (Bahasa Indonesia)]({SITE}/id/): Indonesian version of the home page and recruiter FAQ
+- [CV (Bahasa Indonesia)]({SITE}/id/cv/): Indonesian version of the CV
 
 ## Downloads
 
@@ -643,13 +691,20 @@ def llms_full(data):
 def sitemap():
     urls = [(SITE + "/", "weekly", "1.0", True), (SITE + "/cv/", "monthly", "0.9", True),
             (SITE + "/projects/", "monthly", "0.8", False), (SITE + "/certifications/", "monthly", "0.8", False),
-            (SITE + "/publications/", "monthly", "0.8", False), (SITE + "/awards/", "monthly", "0.7", False)]
+            (SITE + "/publications/", "monthly", "0.8", False), (SITE + "/awards/", "monthly", "0.7", False),
+            (SITE + "/id/", "monthly", "0.8", True), (SITE + "/id/cv/", "monthly", "0.8", True)]
     o = ['<?xml version="1.0" encoding="UTF-8"?>',
          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
-         '        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
+         '        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"',
+         '        xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for loc, cf, pr, img in urls:
         o += ["  <url>", f"    <loc>{loc}</loc>", f"    <lastmod>{TODAY}</lastmod>",
               f"    <changefreq>{cf}</changefreq>", f"    <priority>{pr}</priority>"]
+        alt = alternates({"url": loc})
+        if alt:
+            o += [f'    <xhtml:link rel="alternate" hreflang="en" href="{alt[0]}"/>',
+                  f'    <xhtml:link rel="alternate" hreflang="id" href="{alt[1]}"/>',
+                  f'    <xhtml:link rel="alternate" hreflang="x-default" href="{alt[0]}"/>']
         if img:
             o += ["    <image:image>", f"      <image:loc>{PHOTO}</image:loc>", "    </image:image>",
                   "    <image:image>", f"      <image:loc>{OG_IMAGE}</image:loc>", "    </image:image>"]
@@ -708,8 +763,41 @@ Hosting: GitHub Pages
 """
 
 
+# ---------------------------------------------------------------- languages
+LANG_SWITCH_RE = re.compile(r'<span class="lang-switch".*?</span>\s*', re.S)
+NAV_CTA = '<a class="btn acid nav-cta"'
+
+
+def lang_switch(s, en_href, id_href, current):
+    def a(code, href):
+        on = ' class="on" aria-current="true"' if code == current else ""
+        return f'<a{on} href="{href}" hreflang="{code}" lang="{code}">{code.upper()}</a>'
+    block = ('<span class="lang-switch" role="group" aria-label="Language / Bahasa">'
+             + a("en", en_href) + a("id", id_href) + "</span>\n          ")
+    s = LANG_SWITCH_RE.sub("", s)
+    if NAV_CTA not in s:
+        raise SystemExit("nav CTA not found for language switch")
+    return s.replace(NAV_CTA, block + NAV_CTA, 1)
+
+
+def build_languages():
+    en_pages = [p for p, c in PAGES.items() if lang_of(c) == "en"] + ["404.html"]
+    for p in en_pages:
+        url = PAGES[p]["url"] if p in PAGES else SITE + "/"
+        idn = ALTERNATES.get(url, SITE + "/id/")
+        write(p, lang_switch(read(p), url.replace(SITE, ""), idn.replace(SITE, ""), "en"))
+    for p, c in PAGES.items():
+        if lang_of(c) != "id":
+            continue
+        pairs = i18n_id.HOME if c["src"] == "index.html" else i18n_id.CV
+        src_url = PAGES[c["src"]]["url"].replace(SITE, "")
+        out = i18n_id.translate(read(c["src"]), pairs)
+        write(p, lang_switch(out, src_url, c["url"].replace(SITE, ""), "id"))
+
+
 # ---------------------------------------------------------------- main
 def main():
+    build_languages()
     data = {"certs": parse_certs(), "pubs": parse_pubs(), "projects": parse_projects(),
             "awards": parse_awards(), "faq": parse_faq()}
     for path, cfg in PAGES.items():
