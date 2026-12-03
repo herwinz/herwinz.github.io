@@ -235,10 +235,46 @@ PAGES = {
         "og_desc": "Pengalaman, pendidikan, keahlian, pelatihan, dan skor tes Herwindra Berlian. Unduh CV PDF.",
         "og_type": "profile", "page_type": "ProfilePage", "crumb": "CV",
     },
+    "id/projects/index.html": {
+        "url": SITE + "/id/projects/", "lang": "id", "src": "projects/index.html",
+        "title": "Proyek — Herwindra Berlian | Portofolio Cloud & DevOps",
+        "desc": "74 proyek Herwindra Berlian: migrasi Google Cloud ke Azure di HubOn, DevOps untuk 20 produk "
+                "Privy.ID, dan sistem enterprise untuk Semen Indonesia.",
+        "og_title": "Proyek — Herwindra Berlian",
+        "og_desc": "Migrasi cloud, DevOps delivery, dan platform enterprise: 74 produk dan proyek sejak 2012.",
+        "og_type": "website", "page_type": "CollectionPage", "crumb": "Proyek",
+    },
+    "id/certifications/index.html": {
+        "url": SITE + "/id/certifications/", "lang": "id", "src": "certifications/index.html",
+        "title": "Sertifikasi — Herwindra Berlian | Kubestronaut, AWS, GCP",
+        "desc": "29 sertifikasi terverifikasi milik Herwindra Berlian: CNCF Kubestronaut (CKA, CKAD, CKS, KCNA, "
+                "KCSA), Google Cloud Architect, AWS Solutions Architect, Azure.",
+        "og_title": "Sertifikasi — Herwindra Berlian",
+        "og_desc": "29 sertifikasi cloud, Kubernetes, DevOps, dan keamanan dari 10 penerbit, lengkap dengan link verifikasi.",
+        "og_type": "website", "page_type": "CollectionPage", "crumb": "Sertifikasi",
+    },
+    "id/publications/index.html": {
+        "url": SITE + "/id/publications/", "lang": "id", "src": "publications/index.html",
+        "title": "Publikasi — Herwindra Berlian | Paper IEEE & TechRxiv",
+        "desc": "11 paper Herwindra Berlian tentang otomasi cloud sizing, optimasi resource cloud, dan keandalan "
+                "cloud-native di IEEE, JTEC, dan TechRxiv.",
+        "og_title": "Publikasi — Herwindra Berlian",
+        "og_desc": "Riset IEEE, jurnal, dan TechRxiv tentang otomasi cloud, keandalan, dan sistem terapan.",
+        "og_type": "website", "page_type": "CollectionPage", "crumb": "Publikasi",
+    },
+    "id/awards/index.html": {
+        "url": SITE + "/id/awards/", "lang": "id", "src": "awards/index.html",
+        "title": "Penghargaan — Herwindra Berlian | Beasiswa & Prestasi",
+        "desc": "30 penghargaan Herwindra Berlian, termasuk Beasiswa S2 Kominfo, APICTA 2015 Merit Award, Juara "
+                "1 INAICTA 2015, dan Exhibitor Terbaik Google Hack Fair.",
+        "og_title": "Penghargaan — Herwindra Berlian",
+        "og_desc": "Beasiswa, penghargaan, dan prestasi kompetisi dari 2011 sampai 2026.",
+        "og_type": "website", "page_type": "CollectionPage", "crumb": "Penghargaan",
+    },
 }
 
-# English URL -> Indonesian URL for pages that have a translation.
-ALTERNATES = {SITE + "/": SITE + "/id/", SITE + "/cv/": SITE + "/id/cv/"}
+# English URL -> Indonesian URL; every main page has a translation.
+ALTERNATES = {c["url"]: SITE + "/id" + c["url"][len(SITE):] for c in PAGES.values() if "lang" not in c}
 
 
 def lang_of(cfg):
@@ -468,6 +504,7 @@ def item_list(url, name, elements):
 
 def graph_for(path, cfg, data):
     url = cfg["url"]
+    kind = cfg.get("src", path)
     full = path in ("index.html", "cv/index.html", "id/index.html", "id/cv/index.html")
     g = [website(), webpage(path, cfg), person(full)]
     if cfg["crumb"]:
@@ -476,7 +513,7 @@ def graph_for(path, cfg, data):
         g.append({"@type": "FAQPage", "@id": url + "#faq", "isPartOf": {"@id": url + "#webpage"},
                   "mainEntity": [{"@type": "Question", "name": q,
                                   "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in parse_faq(path)]})
-    elif path == "certifications/index.html":
+    elif kind == "certifications/index.html":
         els = []
         for c in data["certs"]:
             e = {"@type": "EducationalOccupationalCredential", "name": c["name"], "credentialCategory": "certification",
@@ -489,7 +526,7 @@ def graph_for(path, cfg, data):
                 e["identifier"] = c["id"]
             els.append(e)
         g.append(item_list(url, "Professional certifications of Herwindra Berlian", els))
-    elif path == "publications/index.html":
+    elif kind == "publications/index.html":
         els = []
         for p in data["pubs"]:
             e = {"@type": "ScholarlyArticle", "headline": p["title"], "name": p["title"], "url": p["url"],
@@ -501,7 +538,7 @@ def graph_for(path, cfg, data):
                 e["sameAs"] = "https://doi.org/" + p["doi"]
             els.append(e)
         g.append(item_list(url, "Publications by Herwindra Berlian", els))
-    elif path == "projects/index.html":
+    elif kind == "projects/index.html":
         els = []
         for grp in data["projects"]:
             for it in grp["items"]:
@@ -511,7 +548,7 @@ def graph_for(path, cfg, data):
                     e["url"] = it["url"]
                 els.append(e)
         g.append(item_list(url, "Projects by Herwindra Berlian", els))
-    elif path == "awards/index.html":
+    elif kind == "awards/index.html":
         els = [{"@type": "CreativeWork", "name": a["name"], "description": a["desc"], "dateCreated": a["year"]}
                for a in data["awards"]]
         g.append(item_list(url, "Awards and honors of Herwindra Berlian", els))
@@ -618,8 +655,11 @@ Key facts:
 - [Certifications]({SITE}/certifications/): 29 certifications with verification links
 - [Publications]({SITE}/publications/): IEEE, JTEC, and TechRxiv papers with DOIs
 - [Awards]({SITE}/awards/): 30 scholarships, honors, and competition results
-- [Beranda (Bahasa Indonesia)]({SITE}/id/): Indonesian version of the home page and recruiter FAQ
-- [CV (Bahasa Indonesia)]({SITE}/id/cv/): Indonesian version of the CV
+
+## Bahasa Indonesia
+
+Every page above has an Indonesian version under /id/:
+- [Beranda]({SITE}/id/) · [CV]({SITE}/id/cv/) · [Proyek]({SITE}/id/projects/) · [Sertifikasi]({SITE}/id/certifications/) · [Publikasi]({SITE}/id/publications/) · [Penghargaan]({SITE}/id/awards/)
 
 ## Downloads
 
@@ -697,7 +737,9 @@ def sitemap():
     urls = [(SITE + "/", "weekly", "1.0", True), (SITE + "/cv/", "monthly", "0.9", True),
             (SITE + "/projects/", "monthly", "0.8", False), (SITE + "/certifications/", "monthly", "0.8", False),
             (SITE + "/publications/", "monthly", "0.8", False), (SITE + "/awards/", "monthly", "0.7", False),
-            (SITE + "/id/", "monthly", "0.8", True), (SITE + "/id/cv/", "monthly", "0.8", True)]
+            (SITE + "/id/", "monthly", "0.8", True), (SITE + "/id/cv/", "monthly", "0.8", True),
+            (SITE + "/id/projects/", "monthly", "0.6", False), (SITE + "/id/certifications/", "monthly", "0.6", False),
+            (SITE + "/id/publications/", "monthly", "0.6", False), (SITE + "/id/awards/", "monthly", "0.5", False)]
     o = ['<?xml version="1.0" encoding="UTF-8"?>',
          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
          '        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"',
@@ -799,7 +841,7 @@ def build_languages():
     for p, c in PAGES.items():
         if lang_of(c) != "id":
             continue
-        pairs = i18n_id.HOME if c["src"] == "index.html" else i18n_id.CV
+        pairs = i18n_id.PAIRS[c["src"]]
         src_url = PAGES[c["src"]]["url"].replace(SITE, "")
         out = i18n_id.translate(read(c["src"]), pairs)
         write(p, lang_switch(out, src_url, c["url"].replace(SITE, ""), "id"))

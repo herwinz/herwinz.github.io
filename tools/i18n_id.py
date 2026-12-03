@@ -7,7 +7,14 @@ instead of silently leaving English text on the Indonesian page; update the
 pair here when that happens. COMMON pairs are applied where present.
 """
 
-# Applied first, to both pages, only where present.
+import re
+
+MONTHS = {"January": "Januari", "February": "Februari", "March": "Maret", "April": "April", "May": "Mei",
+          "June": "Juni", "July": "Juli", "August": "Agustus", "September": "September", "October": "Oktober",
+          "November": "November", "December": "Desember"}
+_M = "|".join(MONTHS)
+
+# Applied first, to every page, only where present. A compiled pattern is a regex rule.
 COMMON = [
     ('<html lang="en">', '<html lang="id">'),
     ("Skip to content", "Langsung ke konten"),
@@ -27,6 +34,13 @@ COMMON = [
     ("<h2>Contact</h2>", "<h2>Kontak</h2>"),
     ("Built static · No tracking · Fast by default", "Situs statis · Tanpa tracking · Cepat secara bawaan"),
     ("Read the CV", "Baca CV"),
+    ("Products &amp; projects", "Produk &amp; proyek"),
+    ('stat-label">Certifications</div>', 'stat-label">Sertifikasi</div>'),
+    ("Let's talk.", "Mari berdiskusi."),
+    # dates: "December 25, 2025" -> "25 Desember 2025"; "July 2024" -> "Juli 2024"; "Aug 2025" -> "Agu 2025"
+    (re.compile(rf"\b({_M}) (\d{{1,2}}), (\d{{4}})"), lambda m: f"{m.group(2)} {MONTHS[m.group(1)]} {m.group(3)}"),
+    (re.compile(rf"\b({_M}) (\d{{4}})"), lambda m: f"{MONTHS[m.group(1)]} {m.group(2)}"),
+    (re.compile(r"\bAug (\d{4})"), r"Agu \1"),
 ]
 
 HOME = [
@@ -41,8 +55,6 @@ HOME = [
     ("Special Region of Yogyakarta, Indonesia</a> — working remote with teams worldwide.",
      "Daerah Istimewa Yogyakarta, Indonesia</a> — bekerja remote dengan tim di seluruh dunia."),
     ("Years in the field", "Tahun pengalaman"),
-    ('stat-label">Certifications</div>', 'stat-label">Sertifikasi</div>'),
-    ("Products &amp; projects", "Produk &amp; proyek"),
     ("Papers &amp; preprints", "Paper &amp; preprint"),
     ("// 01 — What I do", "// 01 — Keahlian"),
     ('Infra that just <span class="hl">works.</span>', 'Infrastruktur yang <span class="hl">andal.</span>'),
@@ -73,7 +85,7 @@ HOME = [
     ("// 03 — Explore", "// 03 — Jelajahi"),
     ('Pick a <span class="hl">door.</span>', 'Pilih <span class="hl">pintu.</span>'),
     ("Everything on this site, one click away.",
-     "Semua isi situs ini, cukup satu klik. Halaman proyek, sertifikasi, publikasi, dan penghargaan tersedia dalam bahasa Inggris."),
+     "Semua isi situs ini, cukup satu klik."),
     (">Profile</span>", ">Profil</span>"),
     ("Education, experience, skills, and background.", "Pendidikan, pengalaman, keahlian, dan latar belakang."),
     (">Work</span>", ">Karya</span>"),
@@ -116,7 +128,7 @@ HOME = [
     ("29 professional certifications from 10 issuers, including", "29 sertifikasi profesional dari 10 penerbit, antara lain"),
     ("Professional Cloud Architect and Professional Cloud DevOps Engineer", "Professional Cloud Architect dan Professional Cloud DevOps Engineer"),
     ('GitHub Foundations, Insinyur Profesional Madya (IPM), and ASEAN Engineer. Each one links to a verification page on the <a href="/certifications/">certifications page</a>.',
-     'GitHub Foundations, Insinyur Profesional Madya (IPM), dan ASEAN Engineer. Setiap sertifikat punya link verifikasi di <a href="/certifications/">halaman sertifikasi</a> (bahasa Inggris).'),
+     'GitHub Foundations, Insinyur Profesional Madya (IPM), dan ASEAN Engineer. Setiap sertifikat punya link verifikasi di <a href="/certifications/">halaman sertifikasi</a>.'),
     ("<h3>What is Herwindra Berlian's educational background?</h3>", "<h3>Apa latar belakang pendidikan Herwindra Berlian?</h3>"),
     ('Master of Engineering (M.Eng.) in Information Technology from Universitas Gadjah Mada (GPA 3.72 / 4.00), the Professional Engineer Program (Ir.) in Informatics Engineering at Diponegoro University (GPA 3.95 / 4.00), and a Bachelor of Applied Science (S.ST.) in Computer Engineering from the Electronic Engineering Polytechnic Institute of Surabaya (PENS). Herwindra is also an IEEE author with <a href="/publications/">11 papers and preprints</a> on cloud automation and reliability.',
      'Magister Teknik (M.Eng.) bidang Teknologi Informasi dari Universitas Gadjah Mada (IPK 3.72 / 4.00), Program Profesi Insinyur (Ir.) bidang Teknik Informatika di Universitas Diponegoro (IPK 3.95 / 4.00), dan Sarjana Sains Terapan (S.ST.) bidang Teknik Komputer dari Politeknik Elektronika Negeri Surabaya (PENS). Herwindra juga penulis IEEE dengan <a href="/publications/">11 paper dan preprint</a> tentang otomasi dan keandalan cloud.'),
@@ -129,7 +141,7 @@ HOME = [
      '>PDF CV</a> (bahasa Inggris), dan latar belakang lengkap ada di <a href="/cv/">halaman CV</a>. Zona waktu: UTC+7 (WIB).'),
     ('Let\'s build<br><span class="outline-bone">something</span> <span style="color:var(--acid)">reliable.</span>',
      'Mari bangun<br><span class="outline-bone">sistem yang</span> <span style="color:var(--acid)">andal.</span>'),
-    ("Got a migration, a flaky pipeline, or a cluster that needs taming? Let's talk.",
+    ("Got a migration, a flaky pipeline, or a cluster that needs taming? Mari berdiskusi.",
      "Punya proyek migrasi, pipeline yang sering gagal, atau cluster yang perlu dijinakkan? Mari berdiskusi."),
 ]
 
@@ -158,7 +170,6 @@ CV = [
     ('Degrees &amp; <span class="hl">diplomas.</span>', 'Gelar &amp; <span class="hl">ijazah.</span>'),
     ("From vocational high school to a master's degree and professional engineer recognition.",
      "Dari SMK hingga gelar magister dan pengakuan insinyur profesional."),
-    ("Aug 20", "Agu 20"),
     ("<h3>Master of Engineering - M.Eng</h3>", "<h3>Magister Teknik - M.Eng</h3>"),
     ("<strong>Information Technology</strong>", "<strong>Teknologi Informasi</strong>"),
     ("<b>GPA</b>", "<b>IPK</b>"),
@@ -255,7 +266,6 @@ CV = [
     ("Test Scores</h3>", "Skor Tes</h3>"),
     ("Bappenas Academic Potential Test", "Tes Potensi Akademik Bappenas"),
     ("UGM Graduate Academic Potential Test (PAPs)", "Potensi Akademik Pascasarjana (PAPs) UGM"),
-    ("June 20", "Juni 20"),
     ("// PDF Version", "// Versi PDF"),
     ('Take it<br><span class="outline-bone">offline.</span> <span style="color:var(--acid)">One file.</span>',
      'Simpan<br><span class="outline-bone">offline.</span> <span style="color:var(--acid)">Satu file.</span>'),
@@ -264,21 +274,204 @@ CV = [
     (">Download PDF CV</a>", ">Unduh CV PDF</a>"),
 ]
 
-# Applied last: internal links to translated pages point at the /id/ versions.
-LINKS = [
-    ('href="/cv/', 'href="/id/cv/'),
-    ('href="/"', 'href="/id/"'),
+PROJECTS = [
+    ("/ Projects</nav>", "/ Proyek</nav>"),
+    ("Portfolio · 2012 → Now", "Portofolio · 2012 → Sekarang"),
+    ('Things I <span class="hl">built</span>,<br><span class="outline">shipped</span> &amp; <span class="mark">kept alive.</span>',
+     'Yang saya <span class="hl">bangun</span>,<br><span class="outline">rilis</span> &amp; <span class="mark">rawat.</span>'),
+    ("Selected work across cloud engineering, DevOps delivery, and digital product systems.",
+     "Karya pilihan di bidang cloud engineering, DevOps delivery, dan sistem produk digital."),
+    ("Project groups", "Grup proyek"),
+    ("Public links", "Link publik"),
+    ("Building since", "Berkarya sejak"),
+    ("– Present</span>", "– Sekarang</span>"),
+    (" - Present</span>", " - Sekarang</span>"),
+    ('DevOps Engineering <span class="hl">at HubOn</span>', 'DevOps Engineering <span class="hl">di HubOn</span>'),
+    ('DevOps Engineering <span class="hl">at Privy.ID</span>', 'DevOps Engineering <span class="hl">di Privy.ID</span>'),
+    ('System Architect <span class="hl">at SISI.ID</span> Projects', 'Proyek System Architect <span class="hl">di SISI.ID</span>'),
+    ('<span class="outline">Side Projects</span> at Bachelor Degree', '<span class="outline">Proyek Sampingan</span> semasa S1'),
+    ("Cloud migration from Google Cloud to Azure, focused on infrastructure setup, deployment pipelines, and environment management for production and staging.",
+     "Migrasi cloud dari Google Cloud ke Azure, berfokus pada penyiapan infrastruktur, pipeline deployment, dan manajemen environment untuk production dan staging."),
+    ("DevOps engineering for Privy products across playground, development, staging, and production environments.",
+     "DevOps engineering untuk produk Privy di environment playground, development, staging, dan production."),
+    ("<strong>Period:</strong>", "<strong>Periode:</strong>"),
+    ("<strong>Associated with:</strong>", "<strong>Terkait dengan:</strong>"),
+    (re.compile(r">(\d+) items<"), r">\1 item<"),
+    (">project page<", ">halaman proyek<"),
+    ("Electronic Engineering Polytechnic Institute of Surabaya</a>", "Politeknik Elektronika Negeri Surabaya</a>"),
+    ("HC Analytics Portal for the Ministry of State-Owned Enterprises", "Portal HC Analytics Kementerian BUMN"),
+    ('Your product<br><span class="outline-bone">could be</span> <span style="color:var(--acid)">next.</span>',
+     'Produk Anda<br><span class="outline-bone">bisa jadi</span> <span style="color:var(--acid)">berikutnya.</span>'),
+    ("Need a cloud migration, a deployment pipeline, or environments that stay healthy from staging to production?",
+     "Butuh migrasi cloud, pipeline deployment, atau environment yang tetap sehat dari staging sampai production?"),
 ]
+
+CERTIFICATIONS = [
+    ('/ <span aria-current="page">Certifications</span>', '/ <span aria-current="page">Sertifikasi</span>'),
+    ("Credentials · verifiable links", "Kredensial · link verifikasi"),
+    ('<span class="hl">Certified.</span><br><span class="outline">Verified.</span><br><span class="mark">Proven.</span>',
+     '<span class="hl">Bersertifikat.</span><br><span class="outline">Terverifikasi.</span><br><span class="mark">Terbukti.</span>'),
+    ("Professional credentials in cloud, DevOps, security, and platform engineering.",
+     "Kredensial profesional di bidang cloud, DevOps, keamanan, dan platform engineering."),
+    ('aria-label="Jump to issuer"', 'aria-label="Lompat ke penerbit"'),
+    ('stat-label">Issuers<', 'stat-label">Penerbit<'),
+    ("Across 5 clouds", "Di 5 cloud"),
+    (re.compile(r"— (\d+) credentials?<"), r"— \1 kredensial<"),
+    ("Indonesian Engineers Association (PII)", "Persatuan Insinyur Indonesia (PII)"),
+    ("<li>Issued ", "<li>Terbit "),
+    ("<li>Expires ", "<li>Berlaku hingga "),
+    ("<li>Credential ID:", "<li>ID kredensial:"),
+    ('<span class="tag">Exp. ', '<span class="tag">Berlaku s.d. '),
+    (">Lifetime<", ">Seumur hidup<"),
+    ('ct-verify tag">Verify <svg', 'ct-verify tag">Verifikasi <svg'),
+    ('Certified to<br><span class="outline-bone">ship</span> <span style="color:var(--acid)">it.</span>',
+     'Bersertifikat untuk<br><span class="outline-bone">langsung</span> <span style="color:var(--acid)">eksekusi.</span>'),
+    ("Need someone who has passed the exams and run the clusters in production?",
+     "Butuh orang yang sudah lulus ujiannya dan sudah menjalankan cluster di production?"),
+]
+
+PUBLICATIONS = [
+    ("/ Publications</nav>", "/ Publikasi</nav>"),
+    ("IEEE author · TechRxiv preprints", "Penulis IEEE · preprint TechRxiv"),
+    ('<span class="outline">Papers</span> <span class="mark">&amp;</span><br><span class="hl">preprints.</span>',
+     '<span class="outline">Paper</span> <span class="mark">&amp;</span><br><span class="hl">preprint.</span>'),
+    ("Research outputs on cloud automation, reliability, analytics, and applied systems.",
+     "Hasil riset tentang otomasi cloud, keandalan, analitik, dan sistem terapan."),
+    ("ORCID profile <svg", "Profil ORCID <svg"),
+    ("Browse papers", "Lihat paper"),
+    ('stat-label">Publications<', 'stat-label">Publikasi<'),
+    ("IEEE &amp; journal", "IEEE &amp; jurnal"),
+    ('stat-label">TechRxiv preprints<', 'stat-label">Preprint TechRxiv<'),
+    ("Years published", "Tahun terbit"),
+    ("// 01 — Bibliography", "// 01 — Bibliografi"),
+    ('Workshop, Conference, Journal, and <span class="hl">Preprint</span>',
+     'Workshop, Konferensi, Jurnal, dan <span class="hl">Preprint</span>'),
+    ("Newest first, grouped by year. Titles link to the publisher or preprint server.",
+     "Urut dari yang terbaru, dikelompokkan per tahun. Judul tertaut ke penerbit atau server preprint."),
+    ('aria-label="Publication types"', 'aria-label="Jenis publikasi"'),
+    ("Journal · JTEC", "Jurnal · JTEC"),
+    (re.compile(r">(\d+) papers<"), r">\1 paper<"),
+    ("JTEC article", "Artikel JTEC"),
+    ('Let\'s research<br><span class="outline-bone">something</span> <span style="color:var(--acid)">useful.</span>',
+     'Mari meneliti<br><span class="outline-bone">sesuatu yang</span> <span style="color:var(--acid)">bermanfaat.</span>'),
+    ("Working on cloud automation, reliability, or applied systems research? I'm open to collaboration and co-authoring.",
+     "Sedang meneliti otomasi cloud, keandalan, atau sistem terapan? Saya terbuka untuk kolaborasi dan menulis bersama."),
+]
+
+AWARDS = [
+    ("/ Awards</nav>", "/ Penghargaan</nav>"),
+    ("Hall of fame · 2011–2026", "Galeri prestasi · 2011–2026"),
+    ('Hall <span class="outline">of</span> <span class="hl">fame.</span><br><span class="mark">Awards</span>',
+     'Galeri <span class="hl">prestasi.</span><br><span class="mark">Penghargaan</span>'),
+    ("Scholarships, honors, and competition achievements across academic and professional tracks.",
+     "Beasiswa, penghargaan, dan prestasi kompetisi di jalur akademik dan profesional."),
+    ("Awards &amp; honors", "Penghargaan"),
+    ("Years on record", "Tahun tercatat"),
+    ('stat-label">Scholarships<', 'stat-label">Beasiswa<'),
+    ("First-place wins", "Juara pertama"),
+    ("// 01 — Year by year", "// 01 — Per tahun"),
+    ('Newest <span class="hl">first.</span>', 'Terbaru <span class="hl">dulu.</span>'),
+    ("From robotics and app competitions as a student to professional engineering recognition.",
+     "Dari kompetisi robotika dan aplikasi semasa kuliah hingga pengakuan insinyur profesional."),
+    (re.compile(r">(\d+) awards?<"), r">\1 penghargaan<"),
+    ('<span class="tag">Professional</span>', '<span class="tag">Profesional</span>'),
+    ('<span class="tag">Scholarship</span>', '<span class="tag">Beasiswa</span>'),
+    ('<span class="tag">1st place</span>', '<span class="tag">Juara 1</span>'),
+    # titles
+    ("Professional Engineer Recognition", "Pengakuan Insinyur Profesional"),
+    ("Scholarship Awardee ", "Penerima Beasiswa "),
+    ("Finalist, PT SISI Innovation Works Program (Technovation)", "Finalis, Program Innovation Works PT SISI (Technovation)"),
+    ("1st Winner and Best Design, KKCTBN Roboboat Competition", "Juara 1 dan Desain Terbaik, Kompetisi Roboboat KKCTBN"),
+    ("Five-Field Student Creativity Program Expo", "Expo Program Kreativitas Mahasiswa Lima Bidang"),
+    ("PENS Representative, ", "Perwakilan PENS, "),
+    ("Paper Accepted, ", "Paper Diterima, "),
+    ("Best Exhibitors, ", "Exhibitor Terbaik, "),
+    ("Applicative Robot Category", "Kategori Robot Aplikatif"),
+    ("Top 3 Innovation Category, ", "Top 3 Kategori Inovasi, "),
+    ("East Java Inspiring Youth 2015 Representative", "Perwakilan East Java Inspiring Youth 2015"),
+    ("Top 5 Finalist, ", "Finalis Top 5, "),
+    ("Student Entrepreneurship Program 2015", "Program Mahasiswa Wirausaha 2015"),
+    ("Indonesia Delegate, ", "Delegasi Indonesia, "),
+    ("Best Poster, ", "Poster Terbaik, "),
+    ("Top 75 Apps, ", "Top 75 Aplikasi, "),
+    ("Best Team Cluster Train, ", "Tim Terbaik Cluster Train, "),
+    ("Shirt Design Competition", "Lomba Desain Kaos"),
+    ("Digital Magazine Competition", "Lomba Majalah Digital"),
+    ("East Java Student Skills Competition", "Lomba Kompetensi Siswa Jawa Timur"),
+    ("Game Competition IT Super Challenge 2", "Lomba Game IT Super Challenge 2"),
+    ("1st Winner, ", "Juara 1, "),
+    ("2nd Winner, ", "Juara 2, "),
+    ("3rd Winner, ", "Juara 3, "),
+    ("4th Winner, ", "Juara 4, "),
+    ("Finalist, ", "Finalis, "),
+    # descriptions
+    (" Professional engineer recognition and designation in 2026.", " Pengakuan dan gelar insinyur profesional pada 2026."),
+    ("Issued by the Ministry of Communication and Informatics of the Republic of Indonesia",
+     "Diberikan oleh Kementerian Komunikasi dan Informatika Republik Indonesia"),
+    ("Issued by the Ministry of Industry of the Republic of Indonesia", "Diberikan oleh Kementerian Perindustrian Republik Indonesia"),
+    ("Issued by the Ministry of Higher Education, Science, and Technology of the Republic of Indonesia",
+     "Diberikan oleh Kementerian Riset, Teknologi, dan Pendidikan Tinggi Republik Indonesia"),
+    ("Issued by the Youth and Sports Office of East Java Province. East Java youth forum.",
+     "Diberikan oleh Dinas Pemuda dan Olahraga Provinsi Jawa Timur. Forum pemuda Jawa Timur."),
+    ("Issued by the Faculty of Computer Science, Universitas Indonesia.", "Diberikan oleh Fakultas Ilmu Komputer, Universitas Indonesia."),
+    ("Issued by the Directorate General of Higher Education", "Diberikan oleh Direktorat Jenderal Pendidikan Tinggi"),
+    ("Issued by the East Java Provincial Education Office.", "Diberikan oleh Dinas Pendidikan Provinsi Jawa Timur."),
+    ("Issued by PENS for the Student Creativity Program category.", "Diberikan oleh PENS untuk kategori Program Kreativitas Mahasiswa."),
+    ("Issued by ", "Diberikan oleh "),
+    ("Innovation program for market-ready product development.", "Program inovasi untuk pengembangan produk siap pasar."),
+    ("Tertiary Student Project category.", "Kategori Tertiary Student Project."),
+    ("GeekoSoftware in the startup software category.", "GeekoSoftware di kategori software startup."),
+    ("Microsoft innovation product category.", "Kategori produk inovasi Microsoft."),
+    ("Microsoft application development category.", "Kategori pengembangan aplikasi Microsoft."),
+    ("Application development category.", "Kategori pengembangan aplikasi."),
+    ("Education game and mobile phone application category.", "Kategori game edukasi dan aplikasi ponsel."),
+    ("National engineering student forum in transportation.", "Forum nasional mahasiswa teknik bidang transportasi."),
+    ("Autonomous roboboat category.", "Kategori roboboat otonom."),
+    (", for active students in the PENS robotics team.", ", untuk mahasiswa aktif di tim robotika PENS."),
+    ("IT / Networking Support category.", "Kategori IT / Networking Support."),
+    ("Digital magazine category.", "Kategori majalah digital."),
+    ("Game competition category.", "Kategori kompetisi game."),
+    ("National student scientific program.", "Program ilmiah mahasiswa nasional."),
+    ("International Journal Engineer.", "Jurnal teknik internasional."),
+    ("Entrepreneurship and technopreneur category.", "Kategori kewirausahaan dan technopreneur."),
+    ("ICT forum, Young Engineer and Scientist Summit, and ASEAN Camping Ground.",
+     "Forum TIK, Young Engineer and Scientist Summit, dan ASEAN Camping Ground."),
+    ("Emerging technology on electronic and information category.", "Kategori teknologi baru di bidang elektronika dan informasi."),
+    ("Graphic design category.", "Kategori desain grafis."),
+    ('Next one\'s<br><span class="outline-bone">in the</span> <span style="color:var(--acid)">pipeline.</span>',
+     'Berikutnya<br><span class="outline-bone">sedang dalam</span> <span style="color:var(--acid)">pipeline.</span>'),
+    ("Building something worth shipping — or worth entering?",
+     "Sedang membangun sesuatu yang layak dirilis — atau layak dilombakan?"),
+]
+
+# Every English page path -> its translation pairs.
+PAIRS = {"index.html": HOME, "cv/index.html": CV, "projects/index.html": PROJECTS,
+         "certifications/index.html": CERTIFICATIONS, "publications/index.html": PUBLICATIONS,
+         "awards/index.html": AWARDS}
+
+# Applied last: internal links point at the /id/ versions.
+LINKS = [(f'href="/{p}/', f'href="/id/{p}/') for p in ("cv", "projects", "certifications", "publications", "awards")]
+LINKS.append(('href="/"', 'href="/id/"'))
+
+
+def _apply(out, en, idn, required):
+    if isinstance(en, re.Pattern):
+        out, n = en.subn(idn, out)
+    else:
+        n = out.count(en)
+        out = out.replace(en, idn)
+    if required and not n:
+        shown = en.pattern if isinstance(en, re.Pattern) else en
+        raise SystemExit(f"i18n_id: English text not found, update tools/i18n_id.py:\n  {shown[:120]}")
+    return out
 
 
 def translate(src, pairs):
     out = src
     for en, idn in COMMON:
-        out = out.replace(en, idn)
+        out = _apply(out, en, idn, False)
     for en, idn in pairs:
-        if en not in out:
-            raise SystemExit(f"i18n_id: English text not found, update tools/i18n_id.py:\n  {en[:120]}")
-        out = out.replace(en, idn)
+        out = _apply(out, en, idn, True)
     for en, idn in LINKS:
         out = out.replace(en, idn)
     return out

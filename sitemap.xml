@@ -37,24 +37,36 @@
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.herwin.my.id/projects/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.herwin.my.id/id/projects/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.herwin.my.id/projects/"/>
   </url>
   <url>
     <loc>https://www.herwin.my.id/certifications/</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.herwin.my.id/certifications/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.herwin.my.id/id/certifications/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.herwin.my.id/certifications/"/>
   </url>
   <url>
     <loc>https://www.herwin.my.id/publications/</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.herwin.my.id/publications/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.herwin.my.id/id/publications/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.herwin.my.id/publications/"/>
   </url>
   <url>
     <loc>https://www.herwin.my.id/awards/</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.herwin.my.id/awards/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.herwin.my.id/id/awards/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.herwin.my.id/awards/"/>
   </url>
   <url>
     <loc>https://www.herwin.my.id/id/</loc>
@@ -85,6 +97,42 @@
     <image:image>
       <image:loc>https://www.herwin.my.id/assets/img/og-image.jpg</image:loc>
     </image:image>
+  </url>
+  <url>
+    <loc>https://www.herwin.my.id/id/projects/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.herwin.my.id/projects/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.herwin.my.id/id/projects/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.herwin.my.id/projects/"/>
+  </url>
+  <url>
+    <loc>https://www.herwin.my.id/id/certifications/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.herwin.my.id/certifications/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.herwin.my.id/id/certifications/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.herwin.my.id/certifications/"/>
+  </url>
+  <url>
+    <loc>https://www.herwin.my.id/id/publications/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.herwin.my.id/publications/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.herwin.my.id/id/publications/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.herwin.my.id/publications/"/>
+  </url>
+  <url>
+    <loc>https://www.herwin.my.id/id/awards/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.herwin.my.id/awards/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.herwin.my.id/id/awards/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.herwin.my.id/awards/"/>
   </url>
   <url>
     <loc>https://www.herwin.my.id/assets/Herwindra-DevOps-CV.pdf</loc>
