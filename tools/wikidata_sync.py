@@ -9,6 +9,9 @@ grants "Edit existing pages" and "Create, edit, and move pages".
   python3 tools/wikidata_sync.py           # dry run: show what would be added
   python3 tools/wikidata_sync.py --apply   # write to Wikidata
 
+Wikidata asks every account that is not yet autoconfirmed (4 days and 50
+edits) to solve an hCaptcha on each edit, so the API only works after that.
+
 Statements that already exist (same property and value) are skipped, so the
 script is safe to run again after the data on the site changes.
 """
@@ -144,6 +147,9 @@ def main():
     def edit(data, summary):
         r = s.post(API, data={"action": "wbeditentity", "id": QID, "data": json.dumps(data),
                               "summary": summary, "token": csrf, "bot": 0, "format": "json"}).json()
+        if "captcha" in json.dumps(r.get("error", {})):
+            sys.exit("Wikidata wants a CAPTCHA: the account is not autoconfirmed yet "
+                     "(4 days and 50 edits). Add the statements in the web UI, or retry later.")
         if "error" in r:
             print(f"  ! {summary}: {r['error'].get('code')} {r['error'].get('info')}")
             return False
