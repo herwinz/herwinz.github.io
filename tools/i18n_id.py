@@ -309,6 +309,7 @@ PROJECTS = [
 CERTIFICATIONS = [
     ('/ <span aria-current="page">Certifications</span>', '/ <span aria-current="page">Sertifikasi</span>'),
     ("Credentials · verifiable links", "Kredensial · link verifikasi"),
+    ("Credly profile <svg", "Profil Credly <svg"),
     ('<span class="hl">Certified.</span><br><span class="outline">Verified.</span><br><span class="mark">Proven.</span>',
      '<span class="hl">Bersertifikat.</span><br><span class="outline">Terverifikasi.</span><br><span class="mark">Terbukti.</span>'),
     ("Professional credentials in cloud, DevOps, security, and platform engineering.",

@@ -1,0 +1,44 @@
+name: IndexNow
+
+# After each push to main, wait for GitHub Pages to publish the commit, then
+# submit every URL in sitemap.xml to IndexNow (Bing, Yandex, Seznam, Naver).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: read
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wait for Pages build of this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 40); do
+            read -r status sha < <(gh api "repos/${GITHUB_REPOSITORY}/pages/builds/latest" --jq '.status + " " + .commit')
+            echo "pages: $status $sha"
+            if [ "$sha" = "$GITHUB_SHA" ] && [ "$status" = "built" ]; then exit 0; fi
+            if [ "$sha" = "$GITHUB_SHA" ] && [ "$status" = "errored" ]; then echo "Pages build failed"; exit 1; fi
+            sleep 15
+          done
+          echo "Timed out waiting for Pages"; exit 1
+
+      - name: Submit sitemap URLs to IndexNow
+        env:
+          HOST: www.herwin.my.id
+          KEY: 6f1c2b9e8d4a47b3a0e5c7d9f2b18a64
+        run: |
+          sleep 30
+          urls=$(curl -fsS "https://${HOST}/sitemap.xml" | grep -o '<loc>[^<]*</loc>' | sed 's/<\/*loc>//g' | jq -R . | jq -s .)
+          echo "$urls"
+          body=$(jq -n --arg host "$HOST" --arg key "$KEY" --argjson urls "$urls" \
+            '{host: $host, key: $key, keyLocation: ("https://" + $host + "/" + $key + ".txt"), urlList: $urls}')
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' -d "$body")
+          echo "IndexNow HTTP $code"
+          [ "$code" = "200" ] || [ "$code" = "202" ]
